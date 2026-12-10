@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155647-70B6-oeis-a115770-carryless-seven-five-equivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For nonnegative integers $u,k$, let $C(u,k)$ be their binary carryless product (OEIS A048720), defined by multiplication of their binary coefficient polynomials over $\\mathbb{F}_2$. Write $\\operatorname{bit}(n,t)$ for the binary digit of $n$ at position $t$, counting from zero at the least significant digit. Thus\n$$\\operatorname{bit}(C(u,k),t)=\\left(\\sum_{i=0}^t\\operatorname{bit}(u,i)\\operatorname{bit}(k,t-i)\\right)\\bmod 2.$$\nProve or disprove the conjecture that the two equations select exactly the same natural numbers\n$$\\forall k\\in\\mathbb{N},\\quad 7k=C(11,k)\\ \\Longleftrightarrow\\ 5k=C(13,k).$$",
+          "title": "Equivalence of the seven and five binary carryless multiplication equations",
+          "value": "The equivalence identifies two sets defined by ordinary and carryless multipliers and settles whether their observed agreement extends to all binary lengths."
+        },
+        "zh": {
+          "statement": "对非负整数 $u,k$，令 $C(u,k)$ 表示二进制无进位乘积（OEIS A048720），即将两数的二进制位作为系数，在 $\\mathbb{F}_2$ 上作多项式乘法所得的编码。记 $\\operatorname{bit}(n,t)$ 为 $n$ 从最低位开始编号为 $t$ 的二进制数位，最低位编号为零。因此\n$$\\operatorname{bit}(C(u,k),t)=\\left(\\sum_{i=0}^t\\operatorname{bit}(u,i)\\operatorname{bit}(k,t-i)\\right)\\bmod 2.$$\n证明或否证以下猜想，即两个方程的自然数解集相等\n$$\\forall k\\in\\mathbb{N},\\quad 7k=C(11,k)\\ \\Longleftrightarrow\\ 5k=C(13,k).$$",
+          "title": "七与五的二进制无进位乘法方程等价性",
+          "value": "该等价性识别由普通乘数和无进位乘数定义的两个集合，判定有限范围内观察到的一致性是否延伸到任意二进制位长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "A115770, NAME and COMMENTS, conjecture by Antti Karttunen dated December 21, 2025.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen proposed the equivalence in OEIS A115770 on December 21, 2025 and reported finite verification through $2^{25}$. Trureturing later established the full equivalence in CarrylessSevenFiveEquivalence.result.",
+        "revision": "d64c5722bf1b22b26efc8cc68c42726385ec5f0d",
+        "sha256": "ba2aa3ba553aed03f2547e0bbe96513ef2266ab7b1c83d2cac9433aa6a7ddb99"
+      },
+      "state": "preparing",
+      "target_digest": "031e691a67fbf88b414ca41b472b72fcde3c4548ddafb015c90a9c4b6944a30d"
+    }
+  }
 }
