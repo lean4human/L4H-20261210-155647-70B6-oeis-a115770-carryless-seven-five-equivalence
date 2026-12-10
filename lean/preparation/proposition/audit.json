@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The recursion returns zero when k is zero, which also encodes the zero polynomial product.",
+      "clause": "carryless-product",
+      "conclusion": "The returned natural number encodes the polynomial product used for A048720 in the archived source program.",
+      "definitions": "The recurrence at zero, even, and odd inputs shifts the partial product and uses exclusive OR to add the other binary polynomial.",
+      "dependencies": "Mathlib supplies the natural-number binary recursion and exclusive OR. The fixed upstream carryless_eq identifies the recurrence with convolution.",
+      "hypotheses": "Both arguments are natural numbers and every coefficient is the corresponding binary digit in the two-element field.",
+      "nonvacuity": "The recursion gives a value for every natural pair. It gives one for the input pair u = k = 1.",
+      "quantifiers": "The definition accepts each ordered pair of natural numbers u and k, matching the nonnegative integers in the manuscript.",
+      "scope_and_credit": "The operation is OEIS A048720, identified in A115770 NAME and implemented in its PROG section. Karttunen conjectured the equality of the resulting solution sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0, the sum has exactly the term i = 0. Bits above the operand length are zero in both descriptions.",
+      "clause": "binary-coefficient-convolution",
+      "conclusion": "The displayed convolution gives every bit of the natural number produced by the even and odd recurrence.",
+      "definitions": "The coefficient at position t adds products of digits at i and t minus i for i from zero through t, and reduces modulo two.",
+      "dependencies": "The pinned dependency defines convolutionDigit with Finset.range (t+1) and uses binaryProduct_spec and carryless_eq to identify the digit formula with the recurrence.",
+      "hypotheses": "Digits take values zero or one, with index zero at the least significant bit. The summation range ensures i is at most t.",
+      "nonvacuity": "When both operands are one and t = 0, the sum is one, and the product has its lowest digit set.",
+      "quantifiers": "The digit specification applies to every pair of natural operands and every natural digit position t.",
+      "scope_and_credit": "A115770 PROG gives the binary polynomial product reduced modulo two. The manuscript spells out its coefficients explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0, both ordinary products and both carryless products are zero, so each equation is true.",
+      "clause": "natural-domain-and-products",
+      "conclusion": "The proposition compares exactly the natural solution sets for the given two ordinary and two carryless multipliers.",
+      "definitions": "Lean multiplication gives the ordinary products 7 * k and 5 * k. The a115770Carryless calls supply the two binary polynomial products.",
+      "dependencies": "The target imports Mathlib and uses its natural numbers and multiplication. Its carryless operation is defined locally by binary recursion.",
+      "hypotheses": "The goal has no additional bound, nonzero condition, or divisibility hypothesis on the natural number k.",
+      "nonvacuity": "Zero already satisfies both equations and is explicitly listed first in the archived A115770 data.",
+      "quantifiers": "The binder ranges over every natural number k, including zero, and uses the same k in both equations.",
+      "scope_and_credit": "The archived A115770 DATA includes zero, while the A115872 row description lists positive solutions. Adding the common zero preserves the equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both implications hold at zero because each side evaluates to 0 = 0. Positive inputs are covered by the same quantifier.",
+      "clause": "seven-five-equivalence",
+      "conclusion": "Lean Iff requires both implications, from the seven equation to the five equation and from the five equation to the seven equation.",
+      "definitions": "The left equation pairs ordinary multiplier 7 with carryless multiplier 11. The right equation pairs ordinary multiplier 5 with carryless multiplier 13.",
+      "dependencies": "The target uses natural multiplication, a115770Carryless, and Iff. The pinned result proves this full Iff after applying carryless_eq to identify the products.",
+      "hypotheses": "The finite range mentioned in the 2025 OEIS comment reports a check. The frozen conjecture imposes no upper bound.",
+      "nonvacuity": "The two predicates have a common witness at zero. The biconditional is an equality of predicates on the entire natural domain.",
+      "quantifiers": "One outer universal quantifier binds k over all natural numbers, and both implications concern that same input.",
+      "scope_and_credit": "Karttunen posed this set equality in A115770 COMMENTS on December 21, 2025. Trureturing later supplied the full formal proof cited as prior-solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "788c5847898699e777e3ae57746a05a0c8331698876a0c353074ff0bdc6f374f",
+  "repository": "lean4human/L4H-20261210-155647-70B6-oeis-a115770-carryless-seven-five-equivalence",
+  "reviewer_operation": "site-review-CprnaPTWBl8GB296ELtQV10cardRz5OlCjtL5X7d6gs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A115770 NAME and its December 21, 2025 COMMENTS entry together state the two equations and conjecture equality of their solution sets. PROG defines the carryless product and DATA starts with zero. The frozen manuscript and Target.lean cover the operation, all natural inputs, ordinary multiplication, and both implications. CROSSREFS restates the comparison as equality of two A115872 rows and separately records the weaker A391740 containment. The stated finite verification is historical context for the conjecture.",
+  "source_digest": "ba2aa3ba553aed03f2547e0bbe96513ef2266ab7b1c83d2cac9433aa6a7ddb99",
+  "target_id": "proposition"
+}

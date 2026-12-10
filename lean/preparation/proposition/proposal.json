@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For nonnegative integers $u,k$, let $C(u,k)$ be their binary carryless product (OEIS A048720), defined by multiplication of their binary coefficient polynomials over $\\mathbb{F}_2$.",
+      "id": "carryless-product",
+      "lean_fragment": "def a115770Carryless (u k : ℕ) : ℕ :=\n  k.evenOddRec 0 (fun _ r => 2 * r) (fun _ r => (2 * r) ^^^ u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{bit}(n,t)$ for the binary digit of $n$ at position $t$, counting from zero at the least significant digit. Thus\n$$\\operatorname{bit}(C(u,k),t)=\\left(\\sum_{i=0}^t\\operatorname{bit}(u,i)\\operatorname{bit}(k,t-i)\\right)\\bmod 2.$$",
+      "id": "binary-coefficient-convolution",
+      "lean_fragment": "def a115770Carryless (u k : ℕ) : ℕ :=\n  k.evenOddRec 0 (fun _ r => 2 * r) (fun _ r => (2 * r) ^^^ u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Natural numbers include zero. The input $k$ is arbitrary, and both products $7k$ and $5k$ use ordinary natural-number multiplication.",
+      "id": "natural-domain-and-products",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 7 * k = a115770Carryless 11 k ↔ 5 * k = a115770Carryless 13 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the conjecture that the two equations select exactly the same natural numbers\n$$\\forall k\\in\\mathbb{N},\\quad 7k=C(11,k)\\ \\Longleftrightarrow\\ 5k=C(13,k).$$",
+      "id": "seven-five-equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 7 * k = a115770Carryless 11 k ↔ 5 * k = a115770Carryless 13 k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d64c5722bf1b22b26efc8cc68c42726385ec5f0d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target defines the carryless product by binary recursion and states both implications for every natural number, including zero. The fixed upstream theorem covers the resulting target in full.",
+      "credit": "Antti Karttunen stated the conjecture in OEIS A115770 on December 21, 2025. OEIS A048720 supplies the binary carryless product. Trureturing later proved the complete equivalence in CarrylessSevenFiveEquivalence.result.",
+      "motivation": "Ordinary multiplication and binary polynomial multiplication produce two natural-number solution sets. The conjecture asks whether their reported agreement across a finite interval persists for every input.",
+      "statement": "For nonnegative integers $u,k$, let $C(u,k)$ be their binary carryless product (OEIS A048720), defined by multiplication of their binary coefficient polynomials over $\\mathbb{F}_2$. Write $\\operatorname{bit}(n,t)$ for the binary digit of $n$ at position $t$, counting from zero at the least significant digit. Thus\n$$\\operatorname{bit}(C(u,k),t)=\\left(\\sum_{i=0}^t\\operatorname{bit}(u,i)\\operatorname{bit}(k,t-i)\\right)\\bmod 2.$$\nProve or disprove the conjecture that the two equations select exactly the same natural numbers\n$$\\forall k\\in\\mathbb{N},\\quad 7k=C(11,k)\\ \\Longleftrightarrow\\ 5k=C(13,k).$$",
+      "title": "Equivalence of the seven and five binary carryless multiplication equations"
+    },
+    "zh": {
+      "contribution": "冻结目标用二进制递推给出无进位积，对含零的所有自然数陈述两个方程之间的双向蕴含。固定上游声明覆盖整个目标。",
+      "credit": "Antti Karttunen 于 2025 年 12 月 21 日在 OEIS A115770 提出猜想。二进制无进位乘积见 OEIS A048720。Trureturing 后来证明了完整的双向等价。",
+      "motivation": "普通乘法和二进制多项式乘法给出两组自然数解。猜想询问原文在有限范围内核验的解集一致性是否对任意输入成立。",
+      "statement": "对非负整数 $u,k$，令 $C(u,k)$ 表示二进制无进位乘积（OEIS A048720），即将两数的二进制位作为系数，在 $\\mathbb{F}_2$ 上作多项式乘法所得的编码。记 $\\operatorname{bit}(n,t)$ 为 $n$ 从最低位开始编号为 $t$ 的二进制数位，最低位编号为零。因此\n$$\\operatorname{bit}(C(u,k),t)=\\left(\\sum_{i=0}^t\\operatorname{bit}(u,i)\\operatorname{bit}(k,t-i)\\right)\\bmod 2.$$\n证明或否证以下猜想，即两个方程的自然数解集相等\n$$\\forall k\\in\\mathbb{N},\\quad 7k=C(11,k)\\ \\Longleftrightarrow\\ 5k=C(13,k).$$",
+      "title": "七与五的二进制无进位乘法方程等价性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155647-70B6-oeis-a115770-carryless-seven-five-equivalence",
+  "review_scope": {
+    "boundary_cases": "Zero occurs in A115770 DATA and satisfies both equations. The positive row description in A115872 therefore gives the same set comparison.",
+    "correspondence": {
+      "conclusion": "The goal is the universal biconditional between the equations with multipliers 7 and 11 on the left and 5 and 13 on the right.",
+      "correspondence": "README and the two published translations present the same digit convolution and solution-set equality. Target.lean states the same equality pointwise using Iff.",
+      "definitions": "The A048720 product in PROG multiplies binary coefficient polynomials modulo two. Its bit description agrees with the locally defined even and odd recurrence.",
+      "hypotheses": "The input is an arbitrary natural number, including zero, and the two products outside the carryless operation are ordinary natural multiplication.",
+      "reviewer": "site-review-CprnaPTWBl8GB296ELtQV10cardRz5OlCjtL5X7d6gs",
+      "scope": "A115872 rows seven and five restate the same conjecture on positive inputs. The A391740 existential containment is separately stated and follows using multiplier 13.",
+      "source_statement": "A115770 NAME gives the seven equation. The December 21, 2025 COMMENTS entry conjectures that the five equation selects the same numbers."
+    },
+    "dependencies": "Mathlib supplies natural-number arithmetic and binary recursion. The pinned Trureturing declaration and its carryless_eq dependency serve as the cited proof and identify the definitions.",
+    "domains": "The operands, digit indices, and quantified common input lie in the natural numbers. Coefficients of the binary polynomials lie in the two-element field.",
+    "nonvacuity": "The carryless product is total on natural pairs and the two solution sets contain zero.",
+    "preparer": "site-publication-d64c5722bf1b22b26efc8cc68c42726385ec5f0d",
+    "reviewer": "site-review-CprnaPTWBl8GB296ELtQV10cardRz5OlCjtL5X7d6gs",
+    "source_sha256": "ba2aa3ba553aed03f2547e0bbe96513ef2266ab7b1c83d2cac9433aa6a7ddb99",
+    "target_digest": "031e691a67fbf88b414ca41b472b72fcde3c4548ddafb015c90a9c4b6944a30d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "A115770, NAME and COMMENTS, conjecture by Antti Karttunen dated December 21, 2025.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen proposed the equivalence in OEIS A115770 on December 21, 2025 and reported finite verification through $2^{25}$. Trureturing later established the full equivalence in CarrylessSevenFiveEquivalence.result.",
+    "revision": "d64c5722bf1b22b26efc8cc68c42726385ec5f0d",
+    "sha256": "ba2aa3ba553aed03f2547e0bbe96513ef2266ab7b1c83d2cac9433aa6a7ddb99"
+  },
+  "source_digest": "ba2aa3ba553aed03f2547e0bbe96513ef2266ab7b1c83d2cac9433aa6a7ddb99",
+  "sources": {
+    "README.md": {
+      "sha256": "ba2aa3ba553aed03f2547e0bbe96513ef2266ab7b1c83d2cac9433aa6a7ddb99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Carryless multiplication of binary polynomial coefficients over GF(2). -/\ndef a115770Carryless (u k : ℕ) : ℕ :=\n  k.evenOddRec 0 (fun _ r => 2 * r) (fun _ r => (2 * r) ^^^ u)\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 7 * k = a115770Carryless 11 k ↔ 5 * k = a115770Carryless 13 k\n",
+    "state": "preparing",
+    "target_digest": "031e691a67fbf88b414ca41b472b72fcde3c4548ddafb015c90a9c4b6944a30d"
+  },
+  "target_id": "proposition"
+}
